@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Feedbacks – Arlis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="O que nossas clientes dizem sobre os convites digitais animados da Arlis.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f4;--ink:#141414;--ac:#7a1530;--mut:#6b6b6b;--card:#fff;--ln:rgba(20,20,20,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--ink:#f5f5f5;--ac:#c23a58;--mut:#aaa;--card:#181818;--ln:rgba(255,255,255,.16)}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--ink:#f5f5f5;--ac:#c23a58;--mut:#aaa;--card:#181818;--ln:rgba(255,255,255,.16)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',sans-serif;line-height:1.65}
+.w{max-width:1000px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+header a{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+#logo{width:96px}
+.hero{text-align:center;padding:64px 0 36px}
+.k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac);font-weight:500}
+h1{font:600 clamp(44px,9vw,72px)/1.05 'Cormorant Garamond',serif;margin:12px 0}
+.lead{color:var(--mut);max-width:480px;margin:0 auto}
+.sum{margin-top:26px;display:inline-flex;gap:14px;align-items:center;border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:10px 22px;font-size:13px;color:var(--mut)}
+.sum b{font:600 26px 'Cormorant Garamond',serif;color:var(--ink)}
+.stars{display:inline-flex;gap:3px;vertical-align:middle}.stars svg{width:16px;height:16px}
+.banner{background:var(--ac);color:#fff;text-align:center;font-size:12px;letter-spacing:.08em;padding:10px 16px}
+.grid{columns:3 280px;column-gap:18px;padding:20px 0 60px}
+.c{break-inside:avoid;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:22px;margin:0 0 18px;position:relative;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.c.in{opacity:1;transform:none}
+.c p{font:italic 500 21px/1.45 'Cormorant Garamond',serif;margin:12px 0 14px}
+.c .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.c .who b{color:var(--ink);font-weight:500}
+.c img{width:100%;border-radius:12px;display:block;margin-top:12px;cursor:zoom-in;border:1px solid var(--ln)}
+.tag{position:absolute;top:14px;right:14px;background:var(--ac);color:#fff;font-size:9px;letter-spacing:.14em;padding:3px 9px;border-radius:999px}
+.sep{display:flex;align-items:center;gap:16px;margin:10px 0 24px;color:var(--mut);font-size:11px;letter-spacing:.2em;text-transform:uppercase}.sep:before,.sep:after{content:"";flex:1;border-top:1px dashed var(--ln)}.sep span{text-align:center;max-width:70%}
+.empty{text-align:center;padding:40px 0 90px}
+.empty h2{font:600 34px 'Cormorant Garamond',serif;margin:14px 0 8px}
+.btn{display:inline-block;margin:6px;padding:14px 26px;border-radius:999px;background:var(--ac);color:#fff!important;text-decoration:none;font:500 12px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.btn.o{background:none;border:1px solid var(--ink);color:var(--ink)!important}
+.cta{text-align:center;border-top:1px solid var(--ln);padding:56px 0 70px}
+.cta h2{font:600 clamp(30px,6vw,42px)/1.1 'Cormorant Garamond',serif;margin:0 0 8px}
+.fm{max-width:460px;margin:22px auto 10px;display:grid;gap:12px;text-align:left}.fm input,.fm select,.fm textarea{width:100%;font:400 14px Montserrat,sans-serif;padding:13px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--card);color:var(--ink)}.fm textarea{resize:vertical}.fm button{border:0;cursor:pointer;justify-self:center}.ck{font-size:12px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}.ck input{width:auto;margin-top:4px}.pick{display:flex;gap:6px;justify-content:center}.pick button{background:none;border:0;cursor:pointer;padding:2px}.pick svg{width:30px;height:30px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}
+footer{text-align:center;padding:0 0 46px;color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+<div id="bn" class="banner" hidden>MODO DEMONSTRAÇÃO · a seção de exemplos abaixo NÃO é de clientes reais</div>
+<header><div class="w"><div id="logo" role="img" aria-label="Arlis"></div><a id="voltar">← Ver o site</a></div></header>
+<main class="w">
+  <section class="hero">
+    <div class="k">Feedbacks</div>
+    <h1>Quem já recebeu, <span style="color:var(--ac)">amou</span></h1>
+    <p class="lead">O que nossas clientes e os convidados dizem sobre os convites digitais animados da Arlis.</p>
+    <div id="sum" class="sum" hidden></div>
+  </section>
+  <section id="lista" class="grid"></section>
+  <section id="vazio" class="empty" hidden>
+    <div id="st" class="stars"></div>
+    <h2>Os primeiros feedbacks chegam em breve</h2>
+    <p class="lead">Estamos começando e cada convite é feito com muito carinho. Seja a primeira a contar como foi.</p>
+  </section>
+  <section id="ex" hidden>
+    <div class="sep"><span>Exemplos de como seu feedback vai aparecer</span></div>
+    <div id="exl" class="grid"></div>
+  </section>
+</main>
+<section class="cta" id="enviar"><div class="w">
+  <div class="k">Sua opinião importa</div>
+  <h2>Recebeu um convite da Arlis?</h2>
+  <p class="lead">Conte como foi. Preencha abaixo e envie pelo nosso direct.</p>
+  <form id="fm" class="fm" autocomplete="off">
+    <input id="fn" placeholder="Seu nome (ou só o primeiro)" maxlength="40" aria-label="Seu nome">
+    <select id="fe" aria-label="Tipo de evento"><option>Casamento</option><option>Aniversário</option><option>Chá de bebê</option><option>Batizado</option><option>Formatura</option><option>Outro</option></select>
+    <div id="fs" class="pick" role="radiogroup" aria-label="Nota"></div>
+    <textarea id="ft" rows="4" maxlength="400" placeholder="Como foi a sua experiência?" aria-label="Seu feedback" required></textarea>
+    <label class="ck"><input type="checkbox" id="fa" checked> Autorizo a Arlis a publicar meu feedback no site</label>
+    <button class="btn" type="submit">Enviar pelo Instagram</button>
+    <p id="fmsg" class="lead" style="font-size:13px" role="status"></p>
+  </form>
+  <a class="btn o" id="site">Quero o meu convite</a>
+</div></section>
+<footer>Arlis · Design • Art • Creativity</footer>
+<div id="lb"><img alt=""></div>
+<script>
+/* ===== EDITE AQUI ===== */
+const IG='arlisdesigns';          // Instagram, sem @
+const SITE='../';                 // endereço do site principal
+const FORCE_DEMO=false;           // true = mostra exemplos marcados (só para prévia)
+/* Cada feedback REAL, com autorização da cliente. Prints: coloque a imagem na pasta prints/ */
+const FEEDBACKS=[
+  /* {nome:'Maria', evento:'Casamento', estrelas:5, texto:'Texto do feedback', img:'prints/maria.jpg'}, */
+];
+/* ===================== */
+const DEMO=[
+ {nome:'Nome da cliente',evento:'Casamento',estrelas:5,texto:'Os convidados ficaram encantados com a cortina abrindo. Todo mundo perguntou onde eu tinha feito!'},
+ {nome:'Nome da cliente',evento:'Aniversário infantil',estrelas:5,texto:'Ficou lindo e a confirmação pelo WhatsApp facilitou muito a minha vida.'}
+];
+const $=id=>document.getElementById(id);
+const star=(cx,cy,r,a,b)=>{const k=r*.1;return `<path d="M${cx},${cy-r} Q${cx-k},${cy-k} ${cx-r},${cy} Q${cx-k},${cy+k} ${cx},${cy+r}Z" fill="${a}"/><path d="M${cx},${cy-r} Q${cx+k},${cy-k} ${cx+r},${cy} Q${cx+k},${cy+k} ${cx},${cy+r}Z" fill="${b}"/>`};
+const stars=n=>{const s=document.createElement('span');s.className='stars';s.setAttribute('aria-label',n+' de 5 estrelas');for(let i=0;i<5;i++)s.innerHTML+=`<svg viewBox="0 0 40 40" aria-hidden="true">${i<n?star(20,20,19,'var(--ink)','var(--ac)'):star(20,20,19,'var(--ln)','var(--ln)')}</svg>`;return s};
+$('logo').innerHTML=`<svg viewBox="120 8 160 60" style="width:100%;height:auto">${star(200,26,16,'var(--ink)','var(--ac)')}<text x="200" y="62" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="26" letter-spacing="9" fill="var(--ink)">ARLIS</text></svg>`;
+$('voltar').href=SITE;$('site').href=SITE;
+const demo=FORCE_DEMO||location.hash==='#demo';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+function cartao(f,ex,alvo){const c=document.createElement('article');c.className='c';
+  if(ex){const t=document.createElement('span');t.className='tag';t.textContent='EXEMPLO';c.appendChild(t)}
+  if(f.estrelas)c.appendChild(stars(f.estrelas));
+  if(f.texto){const p=document.createElement('p');p.textContent='“'+f.texto+'”';c.appendChild(p)}
+  if(f.img){const im=document.createElement('img');im.src=f.img;im.loading='lazy';im.alt='Print do feedback de '+(f.nome||'cliente');im.onclick=()=>{$('lb').firstElementChild.src=f.img;$('lb').style.display='flex'};c.appendChild(im)}
+  const w=document.createElement('div');w.className='who';const b=document.createElement('b');b.textContent=f.nome||'Cliente';w.appendChild(b);if(f.evento)w.appendChild(document.createTextNode(' · '+f.evento));c.appendChild(w);
+  $(alvo).appendChild(c);io.observe(c)}
+/* feedbacks REAIS (só os da lista FEEDBACKS) */
+if(!FEEDBACKS.length){$('vazio').hidden=false;$('lista').hidden=true;$('st').innerHTML=Array.from({length:5},()=>`<svg viewBox="0 0 40 40" style="width:22px;height:22px">${star(20,20,19,'var(--ink)','var(--ac)')}</svg>`).join('')}
+else{
+  const es=FEEDBACKS.filter(f=>f.estrelas).map(f=>f.estrelas),media=es.length?es.reduce((a,b)=>a+b,0)/es.length:0;
+  $('sum').hidden=false;$('sum').innerHTML=(media?'<b>'+media.toFixed(1).replace('.',',')+' ★</b>':'')+'<span>'+FEEDBACKS.length+(FEEDBACKS.length===1?' feedback':' feedbacks')+'</span>';
+  FEEDBACKS.forEach(f=>cartao(f,false,'lista'));
+}
+/* exemplos: só no modo demonstração, em seção separada */
+if(demo){$('bn').hidden=false;$('ex').hidden=false;DEMO.forEach(f=>cartao(f,true,'exl'))}
+let nota=5;
+function pintar(){$('fs').innerHTML='';for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',i+' estrelas');b.innerHTML=`<svg viewBox="0 0 40 40">${i<=nota?star(20,20,19,'var(--ink)','var(--ac)'):star(20,20,19,'var(--ln)','var(--ln)')}</svg>`;b.onclick=()=>{nota=i;pintar()};$('fs').appendChild(b)}}
+pintar();
+$('fm').onsubmit=async e=>{e.preventDefault();
+  const n=$('fn').value.trim()||'(sem nome)';
+  const msg='Feedback Arlis\nNome: '+n+'\nEvento: '+$('fe').value+'\nNota: '+nota+'/5\nFeedback: '+$('ft').value.trim()+'\nPosso publicar no site: '+($('fa').checked?'sim':'não');
+  let ok=false;try{await navigator.clipboard.writeText(msg);ok=true}catch(_){}
+  $('fmsg').textContent=ok?'Pronto! Seu texto foi copiado. Abrindo o Instagram: é só colar e enviar. 💛':'Abrindo o Instagram. Copie e cole este texto na conversa: '+msg;
+  setTimeout(()=>window.open('https://ig.me/m/'+IG,'_blank','noopener'),ok?900:0)};
+$('lb').onclick=()=>$('lb').style.display='none';
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').style.display='none'});
+</script>
+</body>
+</html>
