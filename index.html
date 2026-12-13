@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arlis – Convites digitais animados</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f4;--ink:#141414;--ac:#7a1530;--mut:#6b6b6b;--card:#fff;--ln:rgba(20,20,20,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--ink:#f5f5f5;--ac:#c23a58;--mut:#aaa;--card:#181818;--ln:rgba(255,255,255,.16)}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--ink:#f5f5f5;--ac:#c23a58;--mut:#aaa;--card:#181818;--ln:rgba(255,255,255,.16)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',sans-serif;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+.w{max-width:1000px;margin:0 auto;padding:0 24px}
+.s{font-family:'Cormorant Garamond',serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--bg);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--ac);color:#fff!important;text-decoration:none;font:500 12px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.btn.o{background:none;border:1px solid var(--ink);color:var(--ink)!important}
+@media(max-width:620px){nav a:not(.btn){display:none}}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:56px 0 72px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero .ph{order:-1}}
+.k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac);font-weight:500}
+h1{font:600 clamp(40px,8vw,64px)/1.05 'Cormorant Garamond',serif;margin:14px 0}
+h1 em{color:var(--ac)}
+.lead{color:var(--mut);max-width:460px}
+@media(max-width:760px){.lead{margin:0 auto}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:760px){.cta{justify-content:center}}
+.ph{width:210px;height:400px;margin:0 auto;border:8px solid #141414;border-radius:36px;background:#faf7f4;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.ph .n{font:600 46px/1 'Cormorant Garamond',serif}
+.ph .a{font:italic 500 28px 'Cormorant Garamond',serif;color:#7a1530}
+.ph .t{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#6b6b6b}
+.ph .ln{width:50px;height:1px;background:#7a1530;margin:14px 0}
+.ph svg.st{width:34px;margin-bottom:12px;animation:pu 2.6s ease-in-out infinite}
+@keyframes pu{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(20deg)}}
+.sp{position:absolute;width:12px;opacity:0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:translateY(0) scale(.4)}50%{opacity:.9;transform:translateY(-14px) scale(1) rotate(45deg)}}
+section.b{padding:72px 0;border-top:1px solid var(--ln)}
+h2{font:600 clamp(32px,6vw,44px)/1.1 'Cormorant Garamond',serif;margin:10px 0 36px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.c .no{font:600 30px 'Cormorant Garamond',serif;color:var(--ac)}
+.c h3{font:600 26px 'Cormorant Garamond',serif;margin:6px 0}
+.c p{color:var(--mut);font-size:14px;margin:0 0 16px;flex:1}
+.c .pr{font-size:12px;color:var(--mut);margin-bottom:12px}.c .pr b{font:600 22px 'Cormorant Garamond',serif;color:var(--ink)}
+.tg{display:inline-block;background:var(--ac);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:6px}.c .pr s{color:var(--mut)}.c .pr b{font-size:30px}
+.c ul{padding-left:18px;margin:0 0 16px;color:var(--mut);font-size:14px;flex:1}.c ul li{margin:5px 0}.c.f{border-color:var(--ac);border-width:2px}
+.tb{display:flex;gap:6px;margin-bottom:10px}.tb button{flex:1;font:500 11px 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 8px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--ink);cursor:pointer}.tb button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.inc{font-size:12px;color:var(--mut);margin-bottom:14px;min-height:62px}
+.fl{list-style:none;padding:0;margin:10px auto 0;text-align:left;max-width:250px;font-size:13px;color:var(--ink)}.fl li{padding:4px 0 4px 20px;position:relative}.fl li::before{content:"✦";position:absolute;left:0;top:7px;color:var(--ac);font-size:10px}.fl li.h{padding-left:0;font-weight:500;color:var(--ac)}.fl li.h::before{content:none}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+.ex figure{margin:0;text-align:center}.ex figcaption{margin-top:14px;font-size:13px;color:var(--mut)}.ex figcaption b{display:block;font:600 26px 'Cormorant Garamond',serif;color:var(--ink)}
+.pm{width:206px;height:390px;border:7px solid #141414;border-radius:34px;overflow:hidden;position:relative;margin:0 auto;background:#faf7f4;color:#141414;box-shadow:0 18px 44px rgba(0,0,0,.25);text-align:center}
+.pm .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:ct 9s ease infinite}
+.pm .t{font-size:7.5px;letter-spacing:.3em;text-transform:uppercase;color:#6b6b6b}
+.pm .n{font:600 40px/1.05 'Cormorant Garamond',serif}
+.pm .a{font:italic 500 24px 'Cormorant Garamond',serif;color:#7a1530}
+.pm .u{width:44px;height:1px;background:#7a1530;margin:12px 0}
+.pm .pill{margin-top:14px;background:#7a1530;color:#fff;font-size:7px;letter-spacing:.15em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+.pm .gg{font:italic 500 17px 'Cormorant Garamond',serif;color:#7a1530;margin-bottom:8px;min-height:22px;transition:opacity .35s}
+.cu{position:absolute;top:0;bottom:0;width:50.5%;background:#141414}.cu.l{left:0;animation:cl 9s cubic-bezier(.7,0,.2,1) infinite}.cu.r{right:0;animation:cr 9s cubic-bezier(.7,0,.2,1) infinite}
+.sl{position:absolute;left:50%;top:50%;width:54px;margin:-27px 0 0 -27px;animation:sl 9s ease infinite}
+@keyframes cl{0%,12%{transform:none}28%,88%{transform:translateX(-101%)}100%{transform:none}}
+@keyframes cr{0%,12%{transform:none}28%,88%{transform:translateX(101%)}100%{transform:none}}
+@keyframes ct{0%,25%{opacity:0;transform:translateY(12px)}40%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sl{0%,12%{opacity:1;transform:scale(1) rotate(0)}22%,88%{opacity:0;transform:scale(.4) rotate(90deg)}100%{opacity:1}}
+.pm.cp{background:radial-gradient(circle at 50% 30%,#5a1226,#1a0a10 75%);color:#faf7f4}.cp .t{color:#d9c9cf}.cp .n{color:#fff}.cp .a,.cp .gg{color:#ff7a93}.cp .u{background:#ff7a93}.cp .pill{background:#c23a58}
+.cp::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 82% 18%,#fff,transparent),radial-gradient(2px 2px at 72% 72%,#fff,transparent),radial-gradient(1.5px 1.5px at 24% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 50% 92%,#fff,transparent),radial-gradient(1.5px 1.5px at 12% 55%,#fff,transparent);animation:twk 3s ease-in-out infinite;pointer-events:none}
+@keyframes twk{0%,100%{opacity:.2}50%{opacity:1}}
+.sea .cu{background:linear-gradient(#27c3ef,#0a5c9e);z-index:6}.sea .sl{z-index:7}
+.sea .cv{position:absolute;inset:0;z-index:6;background:linear-gradient(#27c3ef,#0a5c9e);display:flex;align-items:center;justify-content:center;animation:cvup 9s cubic-bezier(.7,0,.2,1) infinite}
+.sea .bl{width:96px;height:96px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.75),rgba(255,255,255,.12) 45%,rgba(255,255,255,.18));color:#ffd23f;font:700 58px/92px 'Cormorant Garamond',serif;text-align:center;text-shadow:0 3px 0 #c98a00;animation:pb 2.4s ease-in-out infinite}
+@keyframes pb{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes cvup{0%,12%{transform:none}28%,88%{transform:translateY(-102%)}100%{transform:none}}
+.sea{background:linear-gradient(#27c3ef,#0a5c9e 70%,#07406e);color:#fff}
+.sea .sc{position:absolute;inset:0 0 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pp 6s ease-in-out infinite}
+.sea .big{font:700 104px/.9 'Cormorant Garamond',serif;color:#ffd23f;text-shadow:0 4px 0 #c98a00}
+.sea .yy{font:700 16px 'Montserrat',sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.06em}
+.sea .ft{font:600 20px 'Cormorant Garamond',serif;color:#ffd23f;margin:8px 0 6px}
+.sea .t{color:#fff}
+@keyframes pp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.sea .b{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);animation:rise var(--d,6s) linear var(--l,0s) infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-420px);opacity:0}}
+.sea .fi{position:absolute;top:46%;left:0;width:46px;animation:sw 8s linear infinite}
+@keyframes sw{from{transform:translateX(-60px) scaleX(-1)}to{transform:translateX(260px) scaleX(-1)}}
+.sea .sd{position:absolute;bottom:0;left:0;right:0;height:42px;background:#f3d38a;border-radius:50% 50% 0 0/22px 22px 0 0}
+.sea .sf{position:absolute;bottom:8px;left:22px;width:26px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.c .btn{text-align:center}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.st .no{font:600 42px 'Cormorant Garamond',serif;color:var(--ac)}
+.st p{color:var(--mut);font-size:14px;margin:2px 0 0}
+.fq details{border-bottom:1px solid var(--ln);padding:18px 0}
+.fq summary{cursor:pointer;font:600 22px 'Cormorant Garamond',serif}
+.fq p{color:var(--mut);margin:10px 0 0;font-size:14px}
+footer{border-top:1px solid var(--ln);padding:56px 0 48px;text-align:center}
+footer svg{width:190px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div id="hl" style="width:92px"></div>
+  <nav><a href="#produtos">Convites</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="btn" data-wa="Olá! Quero pedir um orçamento de convite digital animado.">Orçamento</a></nav>
+</div></header>
+
+<main class="w">
+  <div class="hero">
+    <div>
+      <div class="k">Design • Art • Creativity</div>
+      <h1>Convites digitais que <em>ganham vida</em></h1>
+      <p class="lead">Convites animados, personalizados e prontos para enviar pelo WhatsApp. Seus convidados abrem, se encantam e confirmam presença com um toque.</p>
+      <div class="cta"><a class="btn" id="demo">Ver convites de exemplo</a><a class="btn o" data-wa="Olá! Quero pedir um convite digital animado.">Pedir o meu</a></div>
+    </div>
+    <div class="ph" id="ph">
+      <svg class="st" viewBox="0 0 40 40" id="phs"></svg>
+      <div class="t">Vamos nos casar</div>
+      <div class="n">Ana</div><div class="a">&amp;</div><div class="n">Pedro</div>
+      <div class="ln"></div><div class="t">20 · 03 · 2027</div>
+    </div>
+  </div>
+
+  <section class="b" id="produtos">
+    <div class="k">Nossos modelos</div><h2>Escolha o seu convite</h2>
+    <div class="g" id="pg"></div>
+    <p class="lead rv" style="margin-top:22px;font-size:13px">Acima de 250 convidados, acrescenta-se um valor adicional. Consulte pelo direct.</p>
+    <div class="k" id="exemplos" style="margin-top:64px">Veja como fica</div><h2 style="margin-bottom:12px">Exemplos de convites</h2>
+    <p class="lead rv" style="margin:0 0 30px">Toque em <b>Abrir exemplo</b> para ver o convite de verdade, do jeito que o seu convidado vai ver.</p>
+    <div class="ex">
+      <figure class="rv"><div class="pm"><div class="ct"><div class="t">Vamos nos casar</div><div class="n">Ana</div><div class="a">&amp;</div><div class="n">Pedro</div><div class="u"></div><div class="t">20 · 03 · 2027</div><div class="pill">Confirmar presença</div></div><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Básico</b><ul class="fl"><li>Convite animado com abertura de cortina</li><li>Link único para todos os convidados (até 150)</li><li>Mensagem dos anfitriões</li><li>Data, horário e traje</li><li>Local com mapa</li><li>Contagem regressiva até o grande dia</li><li>Botão de confirmação de presença</li><li>Abre em qualquer celular, sem baixar nada</li><li>Fundo branco fixo</li></ul></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/basico/">Abrir exemplo</a></figure>
+      <figure class="rv"><div class="pm cp"><div class="ct"><div class="gg" id="gn"></div><div class="t">Vamos nos casar</div><div class="n">Ana</div><div class="a">&amp;</div><div class="n">Pedro</div><div class="u"></div><div class="t">20 · 03 · 2027</div><div class="pill">Confirmar presença</div></div><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Completo</b><ul class="fl"><li class="h">Tudo do Básico, mais:</li><li>Nome de cada convidado no convite (até 250)</li><li>Link e mensagem prontos para cada convidado</li><li>Você escolhe a cor de fundo do convite</li><li>Galeria com as fotos do casal</li><li>Música de fundo</li><li>Programação do evento</li><li>Botão para salvar na agenda</li><li>Link da lista de presentes</li></ul></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/completo/#gTWFyaWEgZSBmYW3DrWxpYQ">Abrir exemplo</a></figure>
+      <figure class="rv"><div class="pm sea" id="sea"><svg class="fi" viewBox="0 0 60 30"><ellipse cx="22" cy="15" rx="18" ry="11" fill="#ff6b4a"/><path d="M38,15 L58,3 L58,27Z" fill="#ff6b4a"/><circle cx="14" cy="12" r="3" fill="#fff"/><circle cx="13" cy="12" r="1.4" fill="#141414"/></svg><div class="sc"><div class="t" style="color:#ffd23f">Você é convidado</div><div class="big">7</div><div class="yy">anos do João</div><div class="ft">Festa Fundo do Mar</div><div class="t">Sábado · 15h</div></div><div class="sd"></div><svg class="sf" viewBox="0 0 40 40"><path d="M20,2 L24,14 L37,14 L27,22 L31,35 L20,27 L9,35 L13,22 L3,14 L16,14Z" fill="#ff8a4c"/></svg><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Sob medida</b><ul class="fl"><li class="h">Todos os recursos do Completo, mais:</li><li>Convite criado do zero, com o tema e as cores da sua festa</li><li>Para qualquer evento: casamento, aniversário, formatura, chá de bebê, batizado, empresa...</li><li>Animações, ilustrações e elementos no estilo do tema</li><li>Artes e identidade visual do evento</li><li>Acima de 250 convidados, valor adicional</li></ul><p style="font-size:12px;margin:8px 0 0">Exemplo: aniversário Fundo do Mar</p></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/sob-medida/#gTWFyaWEgZSBmYW3DrWxpYQ">Abrir exemplo</a></figure>
+    </div>
+  </section>
+
+  <section class="b" id="como">
+    <div class="k">Passo a passo</div><h2>Simples do pedido à entrega</h2>
+    <div class="st">
+      <div class="rv"><div class="no">01</div><b>Escolha o modelo</b><p>Veja os estilos e diga qual combina com a sua festa.</p></div>
+      <div class="rv"><div class="no">02</div><b>Envie os dados</b><p>Nomes, data, local, mensagem e as cores que você gosta.</p></div>
+      <div class="rv"><div class="no">03</div><b>Aprove a prévia</b><p>Você vê o convite pronto antes de receber a versão final.</p></div>
+      <div class="rv"><div class="no">04</div><b>Envie aos convidados</b><p>Receba um link único e compartilhe pelo WhatsApp.</p></div>
+    </div>
+  </section>
+
+  <section class="b">
+    <div class="k">Em todo convite</div><h2>Detalhes que encantam</h2>
+    <div class="g" id="fg"></div>
+  </section>
+
+  <section class="b" id="duvidas">
+    <div class="k">Dúvidas</div><h2>Perguntas frequentes</h2>
+    <div class="fq">
+      <details><summary>Como recebo o convite?</summary><p>Você recebe um link. Basta enviar pelo WhatsApp, Instagram ou e-mail, e abre em qualquer celular, sem baixar nada.</p></details>
+      <details><summary>Posso pedir ajustes?</summary><p>Sim. Você aprova uma prévia antes de receber o convite final.</p></details>
+      <details><summary>Como funciona o pagamento?</summary><p>Combinamos a forma de pagamento diretamente com você pelo direct do Instagram.</p></details>
+      <details><summary>Fazem convites para outros eventos?</summary><p>Sim. Além dos modelos acima, criamos artes e convites sob medida. Conte sua ideia pelo direct do Instagram.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div id="fl"></div>
+  <p class="lead" style="margin:18px auto">Vamos criar o seu convite?</p>
+  <a class="btn" data-wa="Olá! Vim pelo site da Arlis e quero fazer um convite.">Chamar no Instagram</a>
+  <p class="k" style="margin-top:16px">Atendimento pelo direct @<span id="igh"></span></p>
+</footer>
+
+<script>
+/* ===== EDITE AQUI ===== */
+const IG='arlisdesigns'; // usuário do Instagram, sem @
+const DEMO='#exemplos';
+const P=[ /* nome, descrição, [de, por] Básico, [de, por] Completo */
+ ['Casamento','Cortina animada, contagem regressiva, mapa e confirmação de presença.',['149,90','99,90'],['249,90','189,90']],
+ ['Aniversário','Convite animado e divertido para festas de todas as idades.',['99,90','69,90'],['169,90','129,90']],
+ ['Chá de bebê e revelação','Delicado, com animações suaves e lista de presentes.',['109,90','79,90'],['179,90','139,90']],
+ ['Batizado','Elegante e acolhedor, com todas as informações da cerimônia.',['99,90','69,90'],['169,90','129,90']],
+ ['Formatura','Moderno e marcante para comemorar a conquista.',['109,90','79,90'],['179,90','139,90']],
+ ['Sob medida','Serve para todo tipo de convite: casamento, aniversário, formatura, chá de bebê, batizado, empresa e mais. Criado do zero com o tema e as cores que você escolher, além de artes e identidade visual. Acima de 250 convidados, acrescenta-se um valor adicional.',null,null]
+];
+const INC=['Convite animado com link único, para até 150 convidados. Fundo branco fixo.','Tudo do Básico + o nome de cada convidado no convite (até 250), cor de fundo à sua escolha, galeria de fotos, música, programação e mais'];
+const TN=['Básico','Completo'];
+const F=[['Animação exclusiva','Abertura animada que surpreende quem recebe.'],['Link único','Um endereço só seu, fácil de compartilhar.'],['Mapa e horário','O convidado chega ao local com um toque.'],['Confirmação no WhatsApp','As respostas chegam direto para você.']];
+/* ===================== */
+const star=(cx,cy,r,a,b)=>{const k=r*.1;return `<path d="M${cx},${cy-r} Q${cx-k},${cy-k} ${cx-r},${cy} Q${cx-k},${cy+k} ${cx},${cy+r}Z" fill="${a}"/><path d="M${cx},${cy-r} Q${cx+k},${cy-k} ${cx+r},${cy} Q${cx+k},${cy+k} ${cx},${cy+r}Z" fill="${b}"/>`};
+const logo=(vb,body)=>`<svg viewBox="${vb}" role="img" aria-label="Arlis" style="width:100%;height:auto">${body}</svg>`;
+const wm=(y,sz,ls)=>`<text x="200" y="${y}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="${sz}" letter-spacing="${ls}" fill="var(--ink)">ARLIS</text>`;
+document.getElementById('hl').innerHTML=logo('120 8 160 60',star(200,26,16,'var(--ink)','var(--ac)')+wm(62,26,9));
+document.getElementById('fl').innerHTML=logo('0 0 400 170',star(200,36,30,'var(--ink)','var(--ac)')+wm(108,38,14)+`<line x1="150" y1="124" x2="250" y2="124" stroke="var(--ink)" stroke-width="1.2"/><text x="200" y="150" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="11" letter-spacing="4.5" fill="var(--ink)">DESIGN • ART • CREATIVITY</text>`);
+document.getElementById('phs').innerHTML=star(20,20,18,'#141414','#7a1530');
+const wa=()=>'https://ig.me/m/'+IG;
+document.getElementById('demo').href=DEMO;document.getElementById('igh').textContent=IG;
+document.getElementById('pg').innerHTML=P.map((p,i)=>`<div class="c rv" data-i="${i}"><div class="no">0${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p>${p[2]?'<div class="tb"><button class="on" data-t="0">Básico</button><button data-t="1">Completo</button></div><div class="inc"></div>':''}<div class="pr"></div><a class="btn o" target="_blank" rel="noopener">Pedir este</a></div>`).join('');
+const upd=(c,t)=>{const p=P[c.dataset.i];c.querySelectorAll('.tb button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t));
+ if(p[2]){c.querySelector('.inc').textContent=INC[t];const v=p[2+t];c.querySelector('.pr').innerHTML='<span class="tg">Promoção de lançamento</span><br><s>de R$ '+v[0]+'</s><br>por <b>R$ '+v[1]+'</b>';c.querySelector('.btn').href=wa('Quero o convite de '+p[0]+', pacote '+TN[t])}
+ else{c.querySelector('.pr').innerHTML='<b>Sob consulta</b>';c.querySelector('.btn').href=wa('Quero um convite sob medida')}};
+document.querySelectorAll('#pg .c').forEach(c=>upd(c,0));
+document.getElementById('pg').onclick=e=>{const b=e.target.closest('.tb button');if(b)upd(b.closest('.c'),+b.dataset.t)};
+document.getElementById('fg').innerHTML=F.map(f=>`<div class="c rv"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p></div>`).join('');
+document.querySelectorAll('.sl').forEach(e=>e.innerHTML=star(50,50,46,'#fff','#c23a58'));
+const gn=['Maria e família','João Carlos','Tia Célia','Dona Marta'];let gi=0;const gg=document.getElementById('gn');
+const setg=()=>{gg.style.opacity=0;setTimeout(()=>{gg.textContent='Para '+gn[gi++%gn.length];gg.style.opacity=1},350)};setg();setInterval(setg,2400);
+const sea=document.getElementById('sea');for(let i=0;i<9;i++){const b=document.createElement('span');b.className='b';const z=6+Math.random()*12;b.style.cssText=`left:${Math.random()*90}%;width:${z}px;height:${z}px;--d:${4+Math.random()*5}s;--l:${Math.random()*5}s`;sea.appendChild(b)}
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+for(let i=0;i<7;i++){const e=document.createElement('div');e.className='sp';e.style.cssText=`left:${8+Math.random()*80}%;top:${8+Math.random()*80}%;animation-delay:${Math.random()*4}s`;e.innerHTML=`<svg viewBox="0 0 16 16">${star(8,8,7,'#141414','#7a1530')}</svg>`;document.getElementById('ph').appendChild(e)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
