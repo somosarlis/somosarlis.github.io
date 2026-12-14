@@ -135,6 +135,7 @@ footer svg{width:190px}
 .fbvazio{text-align:center;padding:20px 0 40px}.fbvazio h3{font:600 30px 'Cormorant Garamond',serif;margin:12px 0 6px}
 .fbsep{display:flex;align-items:center;gap:14px;margin:10px 0 20px;color:var(--mut);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .fbsep:before,.fbsep:after{content:"";flex:1;border-top:1px dashed var(--ln)}.fbsep span{text-align:center;max-width:70%}
+.fbcta{max-width:460px;margin:30px auto 0;text-align:center;border-top:1px solid var(--ln);padding-top:34px}.fbcta h3{font:600 clamp(26px,5vw,34px)/1.15 'Cormorant Garamond',serif;margin:0 0 8px}
 .fbfm{max-width:460px;margin:30px auto 0;display:grid;gap:12px;text-align:left;border-top:1px solid var(--ln);padding-top:34px}
 .fbfm h3{font:600 clamp(26px,5vw,34px)/1.15 'Cormorant Garamond',serif;margin:0 0 4px;text-align:center}
 .fbfm input,.fbfm select,.fbfm textarea{width:100%;font:400 14px 'Montserrat',sans-serif;padding:13px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--card);color:var(--ink)}
@@ -208,23 +209,10 @@ footer svg{width:190px}
 
 <section id="feedbacks" class="fb"><div class="w">
   <div class="k">Feedbacks</div><h2>Quem já recebeu, <em style="color:var(--ac);font-style:normal">amou</em></h2>
-  <p class="lead" style="margin-bottom:22px">O que nossas clientes e os convidados dizem sobre os convites digitais animados da Arlis.</p>
+  <p class="lead" style="margin-bottom:22px">Conte para a gente como foi o seu convite. Os feedbacks de quem já recebeu aparecem aqui.</p>
   <div id="fbsum" class="fbsum" hidden></div>
   <div id="fblist" class="fbgrid"></div>
-  <div id="fbvazio" class="fbvazio" hidden><div id="fbst" class="fbstars"></div><h3>Os primeiros feedbacks chegam em breve</h3><p class="lead" style="margin:0 auto">Estamos começando e cada convite é feito com muito carinho. Seja a primeira a contar como foi.</p></div>
-  <div id="fbex" hidden><div class="fbsep"><span>Exemplos de como seu feedback vai aparecer (não são de clientes reais)</span></div><div id="fbexl" class="fbgrid"></div></div>
-  <form id="fbfm" class="fbfm" autocomplete="off">
-    <h3>Recebeu um convite da Arlis? Conte como foi</h3>
-    <input id="fbn" placeholder="Seu nome (ou só o primeiro)" maxlength="40" aria-label="Seu nome">
-    <select id="fbe" aria-label="Tipo de evento"><option>Casamento</option><option>Aniversário</option><option>Chá de bebê</option><option>Batizado</option><option>Formatura</option><option>Outro</option></select>
-    <div id="fbs" class="fbpick" role="radiogroup" aria-label="Nota"></div>
-    <textarea id="fbt" rows="4" maxlength="400" placeholder="Como foi a sua experiência?" aria-label="Seu feedback" required></textarea>
-    <input id="fbc" type="url" inputmode="url" placeholder="Link do convite que a Arlis fez (opcional)" maxlength="300" aria-label="Link do convite">
-    <p class="mut" style="margin:0;font-size:12px">Dica: depois de colar o texto no direct, anexe também um print do convite.</p>
-    <label class="fbck"><input type="checkbox" id="fba" checked> Autorizo a Arlis a publicar meu feedback no site</label>
-    <button class="btn" type="submit" style="border:0;cursor:pointer;justify-self:center">Enviar pelo Instagram</button>
-    <p id="fbmsg" class="mut" style="margin:0;text-align:center" role="status"></p>
-  </form>
+  <div class="fbcta"><h3>Recebeu um convite da Arlis?</h3><p class="lead" style="margin:0 auto 16px">Conte como foi pelo nosso direct. Com a sua autorização, o seu feedback aparece aqui.</p><a class="btn" id="fbig" target="_blank" rel="noopener">Enviar feedback no Instagram</a></div>
 </div></section>
 <div id="fblb" class="fblb"><img alt=""></div>
 <footer>
@@ -354,17 +342,11 @@ sync();
   if(f.img){const im=document.createElement('img');im.src=f.img;im.loading='lazy';im.alt='Print do feedback de '+(f.nome||'cliente');im.onclick=()=>{$('fblb').firstElementChild.src=f.img;$('fblb').style.display='flex'};c.appendChild(im)}
   if(f.convite&&/^https?:\/\//.test(f.convite)){const l=document.createElement('a');l.href=f.convite;l.target='_blank';l.rel='noopener';l.className='vc';l.textContent='Ver o convite ✦';c.appendChild(l)}
   const w=document.createElement('div');w.className='who';const b=document.createElement('b');b.textContent=f.nome||'Cliente';w.appendChild(b);if(f.evento)w.appendChild(document.createTextNode(' · '+f.evento));c.appendChild(w);$(alvo).appendChild(c)}
- if(!FEEDBACKS.length){$('fbvazio').hidden=false;$('fblist').hidden=true;$('fbst').innerHTML=Array.from({length:5},()=>`<svg viewBox="0 0 40 40" style="width:22px;height:22px">${star(20,20,19,'var(--ink)','var(--ac)')}</svg>`).join('')}
- else{const es=FEEDBACKS.filter(f=>f.estrelas).map(f=>f.estrelas),m=es.length?es.reduce((a,b)=>a+b,0)/es.length:0;
+ if(FEEDBACKS.length){const es=FEEDBACKS.filter(f=>f.estrelas).map(f=>f.estrelas),m=es.length?es.reduce((a,b)=>a+b,0)/es.length:0;
   $('fbsum').hidden=false;$('fbsum').innerHTML=(m?'<b>'+m.toFixed(1).replace('.',',')+' ★</b>':'')+'<span>'+FEEDBACKS.length+(FEEDBACKS.length===1?' feedback':' feedbacks')+'</span>';
   FEEDBACKS.forEach(f=>cartao(f,false,'fblist'))}
  if(location.hash==='#exemplos-feedbacks'){$('fbex').hidden=false;FB_EXEMPLOS.forEach(f=>cartao(f,true,'fbexl'))}
- let nota=5;function pint(){$('fbs').innerHTML='';for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',i+' estrelas');b.innerHTML=`<svg viewBox="0 0 40 40">${i<=nota?star(20,20,19,'var(--ink)','var(--ac)'):star(20,20,19,'var(--ln)','var(--ln)')}</svg>`;b.onclick=()=>{nota=i;pint()};$('fbs').appendChild(b)}}pint();
- $('fbfm').onsubmit=async e=>{e.preventDefault();
-  const msg='Feedback Arlis\nNome: '+($('fbn').value.trim()||'(sem nome)')+'\nEvento: '+$('fbe').value+'\nConvite: '+($('fbc').value.trim()||'(vou enviar o print)')+'\nNota: '+nota+'/5\nFeedback: '+$('fbt').value.trim()+'\nPosso publicar no site: '+($('fba').checked?'sim':'não');
-  let ok=false;try{await navigator.clipboard.writeText(msg);ok=true}catch(_){}
-  $('fbmsg').textContent=ok?'Pronto! Seu texto foi copiado. Abrindo o Instagram: é só colar e enviar. 💛':'Abrindo o Instagram. Copie e cole este texto na conversa: '+msg;
-  setTimeout(()=>window.open('https://ig.me/m/'+IG,'_blank','noopener'),ok?900:0)};
+ $('fbig').href='https://ig.me/m/'+IG;
  $('fblb').onclick=()=>$('fblb').style.display='none';
  document.addEventListener('keydown',e=>{if(e.key==='Escape')$('fblb').style.display='none'})})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
