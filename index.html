@@ -260,12 +260,12 @@ const PRAZOS={
 };
 const IG='arlisdesigns'; // usuário do Instagram, sem @
 const DEMO='#exemplos';
-const P=[ /* nome, descrição, [de, por] (pacote único: Convite animado) */
- ['Casamento','Cortina animada, contagem regressiva, mapa, música, confirmação de presença e link da lista de presentes.',['249,90','189,90']],
- ['Aniversário','Convite animado e divertido para festas de todas as idades.',['169,90','129,90']],
- ['Chá de bebê e revelação','Delicado, com animações suaves e lista de presentes.',['179,90','139,90']],
- ['Batizado','Elegante e acolhedor, com todas as informações da cerimônia.',['169,90','129,90']],
- ['Formatura','Moderno e marcante para comemorar a conquista.',['179,90','139,90']],
+const P=[ /* nome, descrição, [de (null = sem preço riscado), por] (pacote único: Convite animado). Sempre com centavos, ex: '99,99' */
+ ['Casamento','Cortina animada, contagem regressiva, mapa, música, confirmação de presença e link da lista de presentes.',[null,'99,99']],
+ ['Aniversário','Convite animado e divertido para festas de todas as idades.',[null,'89,99']],
+ ['Chá de bebê e revelação','Delicado, com animações suaves e lista de presentes.',[null,'94,99']],
+ ['Batizado','Elegante e acolhedor, com todas as informações da cerimônia.',[null,'89,99']],
+ ['Formatura','Moderno e marcante para comemorar a conquista.',[null,'94,99']],
  ['Sob medida','Serve para todo tipo de convite: casamento, aniversário, formatura, chá de bebê, batizado, empresa e mais. Criado do zero com o tema e as cores que você escolher, além de artes e identidade visual. É o único que aceita fotos do casal ou da festa.',null,null]
 ];
 const INC=['Link único para todos os convidados, sem limite. Cor de fundo à sua escolha, música, programação, mapa, contagem regressiva e confirmação de presença. Sem fotos (fotos só no Sob medida).'];
@@ -303,7 +303,7 @@ const wa=()=>'https://ig.me/m/'+IG;
 document.getElementById('demo').href=DEMO;document.getElementById('igh').textContent=IG;
 document.getElementById('pg').innerHTML=P.map((p,i)=>`<div class="c rv" data-i="${i}"><div class="no">0${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p>${p[2]?'<div class="inc"></div>':''}<div class="pr"></div><div class="pz" style="font-size:12px;color:var(--mut);margin:8px 0 12px">${p[2]?'Entrega: '+PRAZOS.animado:'Entrega: '+PRAZOS.sob}</div>${p[2]?'<button class="btn add" type="button" style="border:0;cursor:pointer;width:100%">Adicionar ao carrinho</button><a class="btn o" target="_blank" rel="noopener" style="margin-top:8px">Pedir pelo Instagram</a>':'<a class="btn o" target="_blank" rel="noopener">Pedir este</a>'}</div>`).join('');
 const upd=(c,t)=>{const p=P[c.dataset.i];c.querySelectorAll('.tb button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t));
- if(p[2]){c.querySelector('.inc').textContent=INC[t];const v=p[2+t];c.querySelector('.pr').innerHTML='<span class="tg">Promoção de lançamento</span><br><s>de R$ '+v[0]+'</s><br>por <b>R$ '+v[1]+'</b>';c.querySelector('a.btn').href=wa('Quero o convite animado de '+p[0])}
+ if(p[2]){c.querySelector('.inc').textContent=INC[t];const v=p[2+t];c.querySelector('.pr').innerHTML=''+(v[0]?'<span class="tg">Promoção de lançamento</span><br><s>de R$ '+v[0]+'</s><br>por ':'')+'<b>R$ '+v[1]+'</b>';c.querySelector('a.btn').href=wa('Quero o convite animado de '+p[0])}
  else{c.querySelector('.pr').innerHTML='<b>Sob consulta</b>';c.querySelector('a.btn').href=wa('Quero um convite sob medida')}};
 document.querySelectorAll('#pg .c').forEach(c=>upd(c,0));
 document.getElementById('pg').onclick=e=>{const b=e.target.closest('.tb button');if(b)upd(b.closest('.c'),+b.dataset.t)};
@@ -344,7 +344,7 @@ function abrir(passo){
     if(g.pixChave){const c=pixCode(t);document.getElementById('pxc').value=c;
       if(typeof qrcode==='function'){const q=qrcode(0,'M');q.addData(c);q.make();document.getElementById('qr').innerHTML=q.createImgTag(5,8)}}
   }else{
-    cb.innerHTML=`<h3>Seu pedido</h3>${lista()}<div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="mut">Valores de lançamento. O convite só é feito depois da confirmação do pagamento (entrega do Convite animado: ${PRAZOS.animado}), e você aprova a prévia antes da versão final.</p><button class="btn" id="fin">Ir para o pagamento</button><button class="btn o" id="ig2">Prefiro combinar pelo Instagram</button><button class="btn o" id="fch">Continuar vendo</button>`}
+    cb.innerHTML=`<h3>Seu pedido</h3>${lista()}<div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="mut">O convite só é feito depois da confirmação do pagamento (entrega do Convite animado: ${PRAZOS.animado}), e você aprova a prévia antes da versão final.</p><button class="btn" id="fin">Ir para o pagamento</button><button class="btn o" id="ig2">Prefiro combinar pelo Instagram</button><button class="btn o" id="fch">Continuar vendo</button>`}
   cm.classList.add('on')}
 function irIG(){const t=resumo();const go=()=>window.open(wa(),'_blank','noopener');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(go,()=>{prompt('Copie o pedido e cole no Instagram:',t);go()})}else{prompt('Copie o pedido e cole no Instagram:',t);go()}}
