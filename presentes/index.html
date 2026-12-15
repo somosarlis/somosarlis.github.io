@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Lista de presentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500&display=swap">
+<style>
+:root{--bg:#2a0a14;--ink:#f7eef0;--mut:#c9a9b2;--ac:#ff7a93;--card:rgba(255,255,255,.07);--ln:rgba(255,255,255,.16)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 'Montserrat',system-ui,sans-serif;min-height:100svh;padding-bottom:env(safe-area-inset-bottom,0)}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+.top{text-align:center;padding:64px 0 28px}
+.top .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.top h1{font:600 clamp(40px,11vw,64px)/1.05 'Cormorant Garamond',Georgia,serif;margin:14px 0 6px}
+.top h1 em{font-style:italic;color:var(--ac);font-weight:500}
+.top p{max-width:460px;margin:14px auto 0;color:var(--mut)}
+.star{width:34px;height:34px;margin:0 auto 6px;display:block}
+.sec{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut);text-align:center;margin:34px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.it{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:12px 12px 16px;display:flex;flex-direction:column;text-align:center}
+.it .im{aspect-ratio:1/1;border-radius:14px;background:rgba(255,255,255,.05);display:grid;place-items:center;overflow:hidden;margin-bottom:12px}
+.it .im img{width:100%;height:100%;object-fit:cover}
+.it .im svg{width:34%;opacity:.55}
+.it h3{font:600 20px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 4px}
+.it .v{font-size:13px;color:var(--mut);min-height:20px}
+.btn{display:block;width:100%;border:0;border-radius:99px;background:var(--ac);color:#2a0a14;font:500 12px 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:13px 14px;cursor:pointer;text-decoration:none;text-align:center;margin-top:12px}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.it .btn{margin-top:auto}.it .v+.btn{margin-top:12px}
+.it.rs{opacity:.5}.it.rs .btn{background:transparent;color:var(--mut);border:1px solid var(--ln);pointer-events:none}
+.pixcard{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:22px 20px;text-align:center}
+.pixcard h3{font:600 26px 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}.pixcard p{margin:0;color:var(--mut);font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+footer{text-align:center;color:var(--mut);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:44px 20px 40px}
+#m{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+#mb{background:#3a1220;color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom,0px));border:1px solid var(--ln)}
+#mb h3{font:600 28px 'Cormorant Garamond',Georgia,serif;margin:0 0 4px;text-align:center}
+#mb .s{color:var(--mut);text-align:center;font-size:14px;margin:0 0 6px}
+#mb textarea{width:100%;height:86px;font:11px monospace;border:1px solid var(--ln);border-radius:12px;background:rgba(0,0,0,.25);color:var(--ink);padding:10px;resize:none;margin-top:10px}
+#mb .x{background:none;border:0;color:var(--mut);display:block;margin:14px auto 0;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <svg class="star" viewBox="0 0 40 40" id="st"></svg>
+    <div class="k" id="k">Lista de presentes</div>
+    <h1 id="nm"></h1>
+    <p id="msg"></p>
+  </div>
+  <div id="pixsec" hidden>
+    <div class="pixcard"><h3>Prefere contribuir com um valor?</h3><p>Você escolhe quanto quer presentear, por Pix.</p><button class="btn" id="pixlivre">Contribuir por Pix</button></div>
+  </div>
+  <div class="sec" id="seclabel">Escolha um presente</div>
+  <div class="grid" id="g"></div>
+  <div class="empty" id="vazio" hidden>A lista será publicada em breve.</div>
+</div>
+<footer>Lista criada por Arlis</footer>
+<div id="m" hidden><div id="mb"></div></div>
+
+<script>
+/* ===== CONFIGURAÇÃO (só dados públicos; nunca coloque senha ou cartão aqui) ===== */
+const C={
+  noivos:['Ana','Pedro'],
+  mensagem:'Sua presença é o nosso maior presente. Se quiser nos presentear, escolha um item da lista abaixo.',
+  whatsapp:'5531900000000',      // WhatsApp dos noivos (para avisar o presente), com 55 + DDD
+  pix:{chave:'',nome:'',cidade:''},   // chave Pix dos noivos (vazio = sem Pix). nome/cidade sem acento
+  fundo:'#2a0a14',               // cor de fundo
+  itens:[   // nome, valor (opcional, ex: '199,90'), link (loja, opcional), img (opcional), reservado (true = já escolhido)
+    {nome:'Jogo de panelas',valor:'',link:'',img:'',reservado:false},
+    {nome:'Air fryer',valor:'',link:'',img:'',reservado:false},
+    {nome:'Jogo de cama',valor:'',link:'',img:'',reservado:true},
+    {nome:'Aparelho de jantar',valor:'',link:'',img:'',reservado:false}
+  ]
+};
+/* ================================================================================ */
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const star=(cx,cy,r,a,b)=>{const k=r*.18,p=(x,y)=>x.toFixed(1)+','+y.toFixed(1);return `<path d="M${p(cx,cy-r)} Q${p(cx+k,cy-k)} ${p(cx+r,cy)} Q${p(cx+k,cy+k)} ${p(cx,cy+r)} L${p(cx,cy)}Z" fill="${b}"/><path d="M${p(cx,cy-r)} Q${p(cx-k,cy-k)} ${p(cx-r,cy)} Q${p(cx-k,cy+k)} ${p(cx,cy+r)} L${p(cx,cy)}Z" fill="${a}"/>`};
+$('st').innerHTML=star(20,20,18,'#fff','#ff7a93');
+$('nm').innerHTML=esc(C.noivos[0])+' <em>&amp;</em> '+esc(C.noivos[1]);
+$('msg').textContent=C.mensagem;
+document.title='Lista de presentes · '+C.noivos[0]+' e '+C.noivos[1];
+if(/^#[0-9a-f]{6}$/i.test(C.fundo)){const x=C.fundo.slice(1),L=(.299*parseInt(x.substr(0,2),16)+.587*parseInt(x.substr(2,2),16)+.114*parseInt(x.substr(4,2),16))/255,r=document.documentElement.style;r.setProperty('--bg',C.fundo);if(L>.6){r.setProperty('--ink','#141414');r.setProperty('--mut','#5a5a5a');r.setProperty('--ac','#7a1530');r.setProperty('--card','rgba(0,0,0,.05)');r.setProperty('--ln','rgba(0,0,0,.15)')}}
+const num=v=>parseFloat(String(v).replace(/\./g,'').replace(',','.'));
+const temPix=!!(C.pix&&C.pix.chave);
+$('pixsec').hidden=!temPix;
+/* Pix copia e cola */
+const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+const crc16=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
+const ascii=(t,n)=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n)||'NA';
+const pixCode=valor=>{const p=C.pix;let s=tlv('00','01')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',p.chave))+tlv('52','0000')+tlv('53','986')+(valor>0?tlv('54',valor.toFixed(2)):'')+tlv('58','BR')+tlv('59',ascii(p.nome||'PRESENTE',25))+tlv('60',ascii(p.cidade||'BRASIL',15))+tlv('62',tlv('05','***'))+'6304';return s+crc16(s)};
+const wa=t=>'https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(t);
+/* lista */
+const it=C.itens||[];
+$('vazio').hidden=it.length>0;$('seclabel').hidden=!it.length;
+$('g').innerHTML=it.map((x,i)=>`<div class="it${x.reservado?' rs':''}"><div class="im">${x.img?`<img src="${esc(x.img)}" alt="">`:`<svg viewBox="0 0 40 40">${star(20,20,18,'#fff','#ff7a93')}</svg>`}</div><h3>${esc(x.nome)}</h3><div class="v">${x.valor?'R$ '+esc(x.valor):''}</div><button class="btn" data-i="${i}">${x.reservado?'Já escolhido':'Presentear'}</button></div>`).join('');
+const m=$('m'),mb=$('mb');
+const fechar=()=>{m.hidden=true;mb.innerHTML=''};
+m.onclick=e=>{if(e.target===m)fechar()};
+function abrir(item){
+  const v=item&&item.valor?num(item.valor):0,nome=item?item.nome:'uma contribuição';
+  let h=`<h3>${esc(item?item.nome:'Contribuir por Pix')}</h3><p class="s">${item&&item.valor?'R$ '+esc(item.valor):'Você escolhe o valor'}</p>`;
+  if(item&&item.link)h+=`<a class="btn" href="${esc(item.link)}" target="_blank" rel="noopener">Ver na loja</a>`;
+  if(temPix){h+=`<textarea id="pc" readonly></textarea><button class="btn" id="cp">Copiar Pix copia e cola</button><p class="s" style="font-size:12px;margin-top:8px">${v?'O valor já vai preenchido.':'Cole no app do seu banco e digite o valor.'}</p>`}
+  h+=`<a class="btn o" target="_blank" rel="noopener" href="${wa('Oi! Quero presentear vocês com: '+nome+'. 🎁')}">Avisar os noivos no WhatsApp</a><button class="x" id="fx">Fechar</button>`;
+  mb.innerHTML=h;m.hidden=false;
+  if(temPix){$('pc').value=pixCode(v);$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('pc').value)}catch(e){$('pc').select();document.execCommand('copy')}$('cp').textContent='Copiado ✓'}}
+  $('fx').onclick=fechar;
+}
+$('g').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=it[+b.dataset.i];if(x&&!x.reservado)abrir(x)};
+$('pixlivre').onclick=()=>abrir(null);
+</script>
+</body>
+</html>

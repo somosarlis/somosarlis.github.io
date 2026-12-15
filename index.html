@@ -71,6 +71,14 @@ h2{font:600 clamp(32px,6vw,44px)/1.1 'Cormorant Garamond',serif;margin:10px 0 36
 .pm.cp{background:radial-gradient(circle at 50% 30%,#5a1226,#1a0a10 75%);color:#faf7f4}.cp .t{color:#d9c9cf}.cp .n{color:#fff}.cp .a,.cp .gg{color:#ff7a93}.cp .u{background:#ff7a93}.cp .pill{background:#c23a58}
 .cp::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 82% 18%,#fff,transparent),radial-gradient(2px 2px at 72% 72%,#fff,transparent),radial-gradient(1.5px 1.5px at 24% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 50% 92%,#fff,transparent),radial-gradient(1.5px 1.5px at 12% 55%,#fff,transparent);animation:twk 3s ease-in-out infinite;pointer-events:none}
 @keyframes twk{0%,100%{opacity:.2}50%{opacity:1}}
+.gar{background:linear-gradient(#ffe8ef,#ffd3e0 55%,#fbe6d0);color:#5b1a2e}.gar .cu{background:linear-gradient(#ffc9d9,#ffe2cc);z-index:6}.gar .sl{z-index:7}
+.gar .sc{position:absolute;inset:0 0 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pp 6s ease-in-out infinite}
+.gar .big{font:700 104px/.9 'Cormorant Garamond',serif;color:#c23a58;text-shadow:0 4px 0 #f2a7b8}.gar .yy{font:700 12.5px 'Montserrat',sans-serif;color:#5b1a2e;text-transform:uppercase;letter-spacing:.06em}
+.gar .ft{font:600 20px 'Cormorant Garamond',serif;color:#c23a58;margin:8px 0 6px}.gar .t{color:#8a5a68}
+.gar .b{position:absolute;top:-20px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#ffb3c6,#ff8fab);opacity:.85;animation:fallp var(--d,6s) linear var(--l,0s) infinite}
+@keyframes fallp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(420px) rotate(380deg);opacity:0}}
+.gar .bt{position:absolute;top:46%;left:0;width:40px;animation:sw 8s linear infinite}
+.gar .sd{position:absolute;bottom:0;left:0;right:0;height:42px;background:#a5d48a;border-radius:50% 50% 0 0/22px 22px 0 0}
 .sea .cu{background:linear-gradient(#27c3ef,#0a5c9e);z-index:6}.sea .sl{z-index:7}
 .sea .cv{position:absolute;inset:0;z-index:6;background:linear-gradient(#27c3ef,#0a5c9e);display:flex;align-items:center;justify-content:center;animation:cvup 9s cubic-bezier(.7,0,.2,1) infinite}
 .sea .bl{width:96px;height:96px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.75),rgba(255,255,255,.12) 45%,rgba(255,255,255,.18));color:#ffd23f;font:700 58px/92px 'Cormorant Garamond',serif;text-align:center;text-shadow:0 3px 0 #c98a00;animation:pb 2.4s ease-in-out infinite}
@@ -171,14 +179,19 @@ footer svg{width:190px}
   <section class="b" id="produtos">
     <div class="k">Nossos modelos</div><h2>Escolha o seu convite</h2>
     <div class="g" id="pg"></div>
-    <p class="lead rv" style="margin-top:22px;font-size:13px">Acima de 250 convidados, acrescenta-se um valor adicional. Consulte pelo direct.</p>
     <div class="k" id="exemplos" style="margin-top:64px">Veja como fica</div><h2 style="margin-bottom:12px">Exemplos de convites</h2>
     <p class="lead rv" style="margin:0 0 30px">Toque em <b>Abrir exemplo</b> para ver o convite de verdade, do jeito que o seu convidado vai ver.</p>
     <div class="ex">
-      <figure class="rv"><div class="pm"><div class="ct"><div class="t">Vamos nos casar</div><div class="n">Ana</div><div class="a">&amp;</div><div class="n">Pedro</div><div class="u"></div><div class="t">20 · 03 · 2027</div><div class="pill">Confirmar presença</div></div><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Básico</b><ul class="fl"><li>Convite animado com abertura de cortina</li><li>Link único para todos os convidados (até 150)</li><li>Mensagem dos anfitriões</li><li>Data, horário e traje</li><li>Local com mapa</li><li>Contagem regressiva até o grande dia</li><li>Botão de confirmação de presença</li><li>Abre em qualquer celular, sem baixar nada</li><li>Fundo branco fixo</li></ul></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/basico/">Abrir exemplo</a></figure>
-      <figure class="rv"><div class="pm cp"><div class="ct"><div class="gg" id="gn"></div><div class="t">Vamos nos casar</div><div class="n">Ana</div><div class="a">&amp;</div><div class="n">Pedro</div><div class="u"></div><div class="t">20 · 03 · 2027</div><div class="pill">Confirmar presença</div></div><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Completo</b><ul class="fl"><li class="h">Tudo do Básico, mais:</li><li>Nome de cada convidado no convite (até 250)</li><li>Link e mensagem prontos para cada convidado</li><li>Você escolhe a cor de fundo do convite</li><li>Galeria com as fotos do casal</li><li>Música de fundo</li><li>Programação do evento</li><li>Botão para salvar na agenda</li><li>Link da lista de presentes</li></ul></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/completo/#gTWFyaWEgZSBmYW3DrWxpYQ">Abrir exemplo</a></figure>
-      <figure class="rv"><div class="pm sea" id="sea"><svg class="fi" viewBox="0 0 60 30"><ellipse cx="22" cy="15" rx="18" ry="11" fill="#ff6b4a"/><path d="M38,15 L58,3 L58,27Z" fill="#ff6b4a"/><circle cx="14" cy="12" r="3" fill="#fff"/><circle cx="13" cy="12" r="1.4" fill="#141414"/></svg><div class="sc"><div class="t" style="color:#ffd23f">Você é convidado</div><div class="big">7</div><div class="yy">anos do João</div><div class="ft">Festa Fundo do Mar</div><div class="t">Sábado · 15h</div></div><div class="sd"></div><svg class="sf" viewBox="0 0 40 40"><path d="M20,2 L24,14 L37,14 L27,22 L31,35 L20,27 L9,35 L13,22 L3,14 L16,14Z" fill="#ff8a4c"/></svg><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Sob medida</b><ul class="fl"><li class="h">Todos os recursos do Completo, mais:</li><li>Convite criado do zero, com o tema e as cores da sua festa</li><li>Para qualquer evento: casamento, aniversário, formatura, chá de bebê, batizado, empresa...</li><li>Animações, ilustrações e elementos no estilo do tema</li><li>Artes e identidade visual do evento</li><li>Acima de 250 convidados, valor adicional</li></ul><p style="font-size:12px;margin:8px 0 0">Exemplo: aniversário Fundo do Mar</p></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/sob-medida/#gTWFyaWEgZSBmYW3DrWxpYQ">Abrir exemplo</a></figure>
+      <figure class="rv"><div class="pm cp"><div class="ct"><div class="t">Vamos nos casar</div><div class="n">Ana</div><div class="a">&amp;</div><div class="n">Pedro</div><div class="u"></div><div class="t">20 · 03 · 2027</div><div class="pill">Confirmar presença</div></div><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Convite animado</b><ul class="fl"><li>Abertura animada com cortina</li><li>Um link único para todos os convidados, sem limite</li><li>Você escolhe a cor de fundo</li><li>Mensagem, data, horário e traje</li><li>Local com mapa</li><li>Contagem regressiva</li><li>Música de fundo</li><li>Programação do evento</li><li>Botão para salvar na agenda</li><li>Botão de confirmação de presença</li><li>Link da lista de presentes</li></ul></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/animado/">Abrir exemplo</a></figure>
+      <figure class="rv"><div class="pm gar" id="sea"><div class="sc"><div class="t">Você é convidado</div><div class="big">1</div><div class="yy">aninho da Helena</div><div class="ft">Jardim Encantado</div><div class="t">Sábado · 15h</div></div><svg class="bt" viewBox="0 0 60 50"><path d="M30,25 C18,2 2,6 6,24 C8,34 22,34 30,25Z" fill="#ff8fab"/><path d="M30,25 C42,2 58,6 54,24 C52,34 38,34 30,25Z" fill="#ff8fab"/><path d="M30,26 C20,48 8,44 12,34 C16,28 24,28 30,26Z" fill="#ffd23f"/><path d="M30,26 C40,48 52,44 48,34 C44,28 36,28 30,26Z" fill="#ffd23f"/><rect x="29" y="14" width="2.4" height="24" rx="1.2" fill="#5b1a2e"/></svg><div class="sd"></div><div class="cu l"></div><div class="cu r"></div><svg class="sl" viewBox="0 0 100 100"></svg></div><figcaption><b>Sob medida</b><ul class="fl"><li class="h">Tudo do Convite animado, mais:</li><li>Galeria com as fotos do casal ou da festa</li><li>Convite criado do zero, com o tema e as cores da sua festa</li><li>Para qualquer evento: casamento, aniversário, formatura, chá de bebê, batizado, empresa...</li><li>Animações, ilustrações e elementos no estilo do tema</li><li>Artes e identidade visual do evento</li></ul><p style="font-size:12px;margin:8px 0 0">Exemplo: aniversário Jardim Encantado</p></figcaption><a class="btn o" style="margin-top:16px" target="_blank" rel="noopener" href="convite/sob-medida/">Abrir exemplo</a></figure>
     </div>
+    <p class="lead rv" style="margin:34px 0 0">Também fazemos a <b>lista de presentes</b> e o <b>painel de confirmações</b>: <a href="presentes/" target="_blank" rel="noopener" style="color:var(--ac)">ver lista de exemplo</a> · <a href="confirmacoes/" target="_blank" rel="noopener" style="color:var(--ac)">ver painel de exemplo</a></p>
+  </section>
+
+  <section class="b" id="prazos">
+    <div class="k">Prazos</div><h2>Peça com antecedência</h2>
+    <p class="lead rv" style="margin:0 0 26px" id="pzlead"></p>
+    <div class="g" id="pzg"></div>
   </section>
 
   <section class="b" id="como">
@@ -202,6 +215,10 @@ footer svg{width:190px}
       <details><summary>Como recebo o convite?</summary><p>Você recebe um link. Basta enviar pelo WhatsApp, Instagram ou e-mail, e abre em qualquer celular, sem baixar nada.</p></details>
       <details><summary>Posso pedir ajustes?</summary><p>Sim. Você aprova uma prévia antes de receber o convite final.</p></details>
       <details><summary>Como funciona o pagamento?</summary><p>Você pode adicionar o convite ao carrinho e pagar por Pix ou cartão. Depois do pagamento, enviamos o pedido pelo Instagram e começamos o seu convite. Se preferir, combinamos tudo pelo direct.</p></details>
+      <details><summary>Qual o prazo de entrega?</summary><p id="pzfaq"></p></details>
+      <details><summary>Tem limite de convidados?</summary><p>Não. O convite tem um link único para todos os convidados, então não há limite de pessoas.</p></details>
+      <details><summary>Posso colocar fotos no convite?</summary><p>Fotos e galeria ficam no convite Sob medida. O Convite animado trabalha com as cores e o estilo que você escolher.</p></details>
+      <details><summary>Como funcionam a lista de presentes e as confirmações?</summary><p>Fazemos uma página só com a sua lista de presentes, com Pix e link das lojas. Você nos envia a lista de convidados e vamos registrando quem confirmou, com data e hora.</p></details>
       <details><summary>Fazem convites para outros eventos?</summary><p>Sim. Além dos modelos acima, criamos artes e convites sob medida. Conte sua ideia pelo direct do Instagram.</p></details>
     </div>
   </section>
@@ -229,25 +246,37 @@ footer svg{width:190px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 /* ===== EDITE AQUI ===== */
+/* ===== PRAZOS E VAGAS (edite aqui; o site inteiro usa estes textos) =====
+   O prazo conta a partir do pagamento confirmado + todos os dados e fotos enviados.
+   Não coloque número de vagas que não seja verdade. */
+const PRAZOS={
+  antecedencia:'Peça com pelo menos 3 semanas de antecedência da festa (mínimo de 2 semanas).',
+  animado:'até 3 dias úteis',
+  sob:'de 7 a 10 dias úteis',
+  extras:'1 a 2 dias úteis',
+  ajustes:'Você aprova uma prévia e pode pedir até 2 rodadas de ajustes.',
+  vagas:'Fazemos um número limitado de pedidos por semana para cuidar de cada convite. Quanto antes você pedir, mais tranquilo fica.',
+  urgencia:'Festa em menos de 2 semanas? Chame no direct para ver se ainda temos vaga.'
+};
 const IG='arlisdesigns'; // usuário do Instagram, sem @
 const DEMO='#exemplos';
-const P=[ /* nome, descrição, [de, por] Básico, [de, por] Completo */
- ['Casamento','Cortina animada, contagem regressiva, mapa e confirmação de presença.',['149,90','99,90'],['249,90','189,90']],
- ['Aniversário','Convite animado e divertido para festas de todas as idades.',['99,90','69,90'],['169,90','129,90']],
- ['Chá de bebê e revelação','Delicado, com animações suaves e lista de presentes.',['109,90','79,90'],['179,90','139,90']],
- ['Batizado','Elegante e acolhedor, com todas as informações da cerimônia.',['99,90','69,90'],['169,90','129,90']],
- ['Formatura','Moderno e marcante para comemorar a conquista.',['109,90','79,90'],['179,90','139,90']],
- ['Sob medida','Serve para todo tipo de convite: casamento, aniversário, formatura, chá de bebê, batizado, empresa e mais. Criado do zero com o tema e as cores que você escolher, além de artes e identidade visual. Acima de 250 convidados, acrescenta-se um valor adicional.',null,null]
+const P=[ /* nome, descrição, [de, por] (pacote único: Convite animado) */
+ ['Casamento','Cortina animada, contagem regressiva, mapa, música, confirmação de presença e link da lista de presentes.',['249,90','189,90']],
+ ['Aniversário','Convite animado e divertido para festas de todas as idades.',['169,90','129,90']],
+ ['Chá de bebê e revelação','Delicado, com animações suaves e lista de presentes.',['179,90','139,90']],
+ ['Batizado','Elegante e acolhedor, com todas as informações da cerimônia.',['169,90','129,90']],
+ ['Formatura','Moderno e marcante para comemorar a conquista.',['179,90','139,90']],
+ ['Sob medida','Serve para todo tipo de convite: casamento, aniversário, formatura, chá de bebê, batizado, empresa e mais. Criado do zero com o tema e as cores que você escolher, além de artes e identidade visual. É o único que aceita fotos do casal ou da festa.',null,null]
 ];
-const INC=['Convite animado com link único, para até 150 convidados. Fundo branco fixo.','Tudo do Básico + o nome de cada convidado no convite (até 250), cor de fundo à sua escolha, galeria de fotos, música, programação e mais'];
-const TN=['Básico','Completo'];
-const F=[['Animação exclusiva','Abertura animada que surpreende quem recebe.'],['Link único','Um endereço só seu, fácil de compartilhar.'],['Mapa e horário','O convidado chega ao local com um toque.'],['Confirmação no WhatsApp','As respostas chegam direto para você.']];
+const INC=['Link único para todos os convidados, sem limite. Cor de fundo à sua escolha, música, programação, mapa, contagem regressiva e confirmação de presença. Sem fotos (fotos só no Sob medida).'];
+const TN=['Convite animado'];
+const F=[['Animação exclusiva','Abertura animada que surpreende quem recebe.'],['Link único','Um endereço só seu, fácil de compartilhar.'],['Confirmação de presença','Você acompanha quem confirmou, com data e hora.'],['Lista de presentes','Uma página só da lista, com Pix e link das lojas.']];
 
 /* ===== PAGAMENTO (só dados públicos: nunca coloque senha, token ou dados de cartão aqui) =====
    pixChave: a chave Pix de recebimento (de preferência uma chave aleatória, criada no app do banco)
    pixNome / pixCidade: nome do recebedor e cidade, como no cadastro do Pix (sem acento, até 25 e 15 letras)
    cartaoLinks: link de pagamento do cartão por produto, criado no Mercado Pago/PagBank/InfinitePay etc.
-     chave = 'Casamento|Básico' (nome|pacote), valor = o link. Se o pedido tiver 1 item com link, aparece o botão de cartão.
+     chave = 'Casamento|Convite animado' (nome|pacote), valor = o link. Se o pedido tiver 1 item com link, aparece o botão de cartão.
    linkGeral: link único do Mercado Pago (serve para qualquer pedido; a cliente digita o valor mostrado no carrinho)
    Nos links de pagamento, configure o "redirecionar após o pagamento" para o endereço do Instagram abaixo. */
 const PAGAMENTO={pixChave:'',pixNome:'ARLIS',pixCidade:'',cartaoLinks:{},linkGeral:'https://link.mercadopago.com.br/arlis'};
@@ -272,16 +301,16 @@ document.getElementById('fl').innerHTML=logo('0 0 400 170',star(200,36,30,'var(-
 document.getElementById('phs').innerHTML=star(20,20,18,'#141414','#7a1530');
 const wa=()=>'https://ig.me/m/'+IG;
 document.getElementById('demo').href=DEMO;document.getElementById('igh').textContent=IG;
-document.getElementById('pg').innerHTML=P.map((p,i)=>`<div class="c rv" data-i="${i}"><div class="no">0${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p>${p[2]?'<div class="tb"><button class="on" data-t="0">Básico</button><button data-t="1">Completo</button></div><div class="inc"></div>':''}<div class="pr"></div>${p[2]?'<button class="btn add" type="button" style="border:0;cursor:pointer;width:100%">Adicionar ao carrinho</button><a class="btn o" target="_blank" rel="noopener" style="margin-top:8px">Pedir pelo Instagram</a>':'<a class="btn o" target="_blank" rel="noopener">Pedir este</a>'}</div>`).join('');
+document.getElementById('pg').innerHTML=P.map((p,i)=>`<div class="c rv" data-i="${i}"><div class="no">0${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p>${p[2]?'<div class="inc"></div>':''}<div class="pr"></div><div class="pz" style="font-size:12px;color:var(--mut);margin:8px 0 12px">${p[2]?'Entrega: '+PRAZOS.animado:'Entrega: '+PRAZOS.sob}</div>${p[2]?'<button class="btn add" type="button" style="border:0;cursor:pointer;width:100%">Adicionar ao carrinho</button><a class="btn o" target="_blank" rel="noopener" style="margin-top:8px">Pedir pelo Instagram</a>':'<a class="btn o" target="_blank" rel="noopener">Pedir este</a>'}</div>`).join('');
 const upd=(c,t)=>{const p=P[c.dataset.i];c.querySelectorAll('.tb button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t));
- if(p[2]){c.querySelector('.inc').textContent=INC[t];const v=p[2+t];c.querySelector('.pr').innerHTML='<span class="tg">Promoção de lançamento</span><br><s>de R$ '+v[0]+'</s><br>por <b>R$ '+v[1]+'</b>';c.querySelector('a.btn').href=wa('Quero o convite de '+p[0]+', pacote '+TN[t])}
+ if(p[2]){c.querySelector('.inc').textContent=INC[t];const v=p[2+t];c.querySelector('.pr').innerHTML='<span class="tg">Promoção de lançamento</span><br><s>de R$ '+v[0]+'</s><br>por <b>R$ '+v[1]+'</b>';c.querySelector('a.btn').href=wa('Quero o convite animado de '+p[0])}
  else{c.querySelector('.pr').innerHTML='<b>Sob consulta</b>';c.querySelector('a.btn').href=wa('Quero um convite sob medida')}};
 document.querySelectorAll('#pg .c').forEach(c=>upd(c,0));
 document.getElementById('pg').onclick=e=>{const b=e.target.closest('.tb button');if(b)upd(b.closest('.c'),+b.dataset.t)};
+document.getElementById('pzlead').textContent=PRAZOS.antecedencia;document.getElementById('pzfaq').textContent='Convite animado: '+PRAZOS.animado+'. Sob medida: '+PRAZOS.sob+'. O prazo conta depois do pagamento confirmado e do envio de todos os dados. '+PRAZOS.antecedencia+' '+PRAZOS.urgencia;
+document.getElementById('pzg').innerHTML=[['Entrega do Convite animado','Pronto '+PRAZOS.animado+'. '+PRAZOS.ajustes],['Entrega do Sob medida','Pronto '+PRAZOS.sob+', porque é criado do zero para a sua festa.'],['Lista de presentes e confirmações','Prontas em '+PRAZOS.extras+' depois de recebermos a lista.'],['Vagas limitadas',PRAZOS.vagas+' '+PRAZOS.urgencia]].map(f=>`<div class="c rv"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p></div>`).join('');
 document.getElementById('fg').innerHTML=F.map(f=>`<div class="c rv"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p></div>`).join('');
 document.querySelectorAll('.sl').forEach(e=>e.innerHTML=star(50,50,46,'#fff','#c23a58'));
-const gn=['Maria e família','João Carlos','Tia Célia','Dona Marta'];let gi=0;const gg=document.getElementById('gn');
-const setg=()=>{gg.style.opacity=0;setTimeout(()=>{gg.textContent='Para '+gn[gi++%gn.length];gg.style.opacity=1},350)};setg();setInterval(setg,2400);
 const sea=document.getElementById('sea');for(let i=0;i<9;i++){const b=document.createElement('span');b.className='b';const z=6+Math.random()*12;b.style.cssText=`left:${Math.random()*90}%;width:${z}px;height:${z}px;--d:${4+Math.random()*5}s;--l:${Math.random()*5}s`;sea.appendChild(b)}
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
 for(let i=0;i<7;i++){const e=document.createElement('div');e.className='sp';e.style.cssText=`left:${8+Math.random()*80}%;top:${8+Math.random()*80}%;animation-delay:${Math.random()*4}s`;e.innerHTML=`<svg viewBox="0 0 16 16">${star(8,8,7,'#141414','#7a1530')}</svg>`;document.getElementById('ph').appendChild(e)}
@@ -300,7 +329,7 @@ function tlv(id,v){return id+String(v.length).padStart(2,'0')+v}
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 const limpa=(t,n)=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n);
 function pixCode(valor){const g=PAGAMENTO;const b=tlv('00','01')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',g.pixChave.trim()))+tlv('52','0000')+tlv('53','986')+tlv('54',valor.toFixed(2))+tlv('58','BR')+tlv('59',limpa(g.pixNome,25)||'ARLIS')+tlv('60',limpa(g.pixCidade,15)||'BRASIL')+tlv('62',tlv('05','ARLIS'))+'6304';return b+crc16(b)}
-function lista(){return cart.map((x,k)=>`<div class="ci"><div><b>${esc(P[x.i][0])}</b><small>Pacote ${TN[x.t]}</small></div><div>${money(num(P[x.i][2+x.t][1]))} <button data-rm="${k}" aria-label="Remover">Remover</button></div></div>`).join('')}
+function lista(){return cart.map((x,k)=>`<div class="ci"><div><b>${esc(P[x.i][0])}</b><small>${TN[x.t]}</small></div><div>${money(num(P[x.i][2+x.t][1]))} <button data-rm="${k}" aria-label="Remover">Remover</button></div></div>`).join('')}
 function abrir(passo){
   if(!cart.length){cm.classList.remove('on');return}
   if(passo==='pagar'){
@@ -315,7 +344,7 @@ function abrir(passo){
     if(g.pixChave){const c=pixCode(t);document.getElementById('pxc').value=c;
       if(typeof qrcode==='function'){const q=qrcode(0,'M');q.addData(c);q.make();document.getElementById('qr').innerHTML=q.createImgTag(5,8)}}
   }else{
-    cb.innerHTML=`<h3>Seu pedido</h3>${lista()}<div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="mut">Valores de lançamento. O convite só é feito depois da confirmação do pagamento, e você aprova a prévia antes da versão final.</p><button class="btn" id="fin">Ir para o pagamento</button><button class="btn o" id="ig2">Prefiro combinar pelo Instagram</button><button class="btn o" id="fch">Continuar vendo</button>`}
+    cb.innerHTML=`<h3>Seu pedido</h3>${lista()}<div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="mut">Valores de lançamento. O convite só é feito depois da confirmação do pagamento (entrega do Convite animado: ${PRAZOS.animado}), e você aprova a prévia antes da versão final.</p><button class="btn" id="fin">Ir para o pagamento</button><button class="btn o" id="ig2">Prefiro combinar pelo Instagram</button><button class="btn o" id="fch">Continuar vendo</button>`}
   cm.classList.add('on')}
 function irIG(){const t=resumo();const go=()=>window.open(wa(),'_blank','noopener');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(go,()=>{prompt('Copie o pedido e cole no Instagram:',t);go()})}else{prompt('Copie o pedido e cole no Instagram:',t);go()}}
